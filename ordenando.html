@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="ordenando.css">
+    <title>Ordenando Valores</title>
+</head>
+<body>
+    <h1>Ordenando Valores</h1>
+    <form>
+        <div class="add_valores">
+            <label for="valores">Valor</label>
+            <input type="number" id="valor" placeholder="Digite um número">
+            <button type="button" onclick="add()">Adicionar</button>
+        </div>
+
+        <div class="operations">
+            <label for="operacoes">Operação</label>
+            <select id="algoritmo">
+                <option value="bubble" selected>Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="quick">Quick Sort</option>
+            </select>
+            <div class="btns">
+                <button type="button" onclick="ordenar()">Ordenar</button>
+                <button type="button" onclick="misturar()">Misturar</button>
+            </div>
+        </div>
+    </form>
+
+    <ul id="valores"></ul>
+
+    <script src="ordenando.js"></script>
+
+    <script>
+        function add() {
+            var input = document.getElementById("valor");
+            var lista = document.getElementById("valores");
+
+            if(input.value !== ""){
+                var li = document.createElement("li");
+                li.textContent = input.value;
+                lista.appendChild(li);
+                input.value = "";
+            }
+        }
+
+        function ordenar() {
+            var lista = document.getElementById("valores");
+            var selecao = document.getElementById("algoritmo");
+
+            var itens = lista.children;
+            var vetor = [];
+
+            for(var i = 0; i < itens.length; i++){
+                vetor.push(eval(itens[i].innerHTML));
+            }
+
+            switch (selecao.selectedIndex){
+                case 0:
+                    bubble_sort(vetor);
+                    break;
+                case 1:
+                    selection_sort(vetor);
+                    break;
+                case 2:
+                    quick_sort(vetor, 0, vetor.length -1);
+                    break;
+            }
+
+            lista.innerHTML = vetor
+                .map(function(valor){
+                    return "<li>" + valor + "</li>";
+                })
+                .reduce(function(acumulator, item){
+                    return acumulator + item;
+                }, "");
+        }
+
+        function misturar() {
+            var lista = document.getElementById("valores");
+
+            var itens = lista.children;
+            var vetor = [];
+
+            for(var i = 0; i < itens.length; i++){
+                vetor.push(eval(itens[i].innerHTML));
+            }
+
+            shuffle(vetor, vetor.length - 1);
+
+            lista.innerHTML = vetor
+                .map(function(valor){
+                    return "<li>" + valor + "</li>";
+                })
+                .reduce(function(acumulator, item){
+                    return acumulator + item;
+                }, "");
+        }
+    </script>
+</body>
+</html>

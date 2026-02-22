@@ -1,0 +1,81 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root{
+    font-family: 'Poppins', sans-serif;
+}
+
+body{
+    padding-top: 48px;
+}
+
+h1{
+    text-align: center;
+}
+
+form{
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+input, select{
+    cursor: pointer;
+    height: 40px;
+    border-radius: 4px;
+    padding-left: 12px;
+    border: 1px solid gray;
+}
+
+input[type="number"]{
+    appearance: none;
+}
+
+button{
+    width: 100%;
+    max-width: 150px;
+    height: 40px;
+    margin-top: 8px;
+    background-color: #0D6EFD;
+    border: none;
+    color: white;
+    border-radius: 4px;
+    transition: all .3s;
+}
+
+button:hover{
+    background-color: #0B5ED7;
+}
+
+.add_valores{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid gray;
+}
+
+.operations{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid gray;
+}
+
+ul {
+    width: 100%;
+    max-width: 640px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+li{
+    margin-bottom: 8px;
+}
